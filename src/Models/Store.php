@@ -16,7 +16,7 @@ class Store extends Model
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'commerce_stores';
 
     protected $fillable = [
         'user_id',

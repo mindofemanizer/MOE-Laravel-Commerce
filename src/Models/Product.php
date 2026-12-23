@@ -16,7 +16,7 @@ class Product extends Model implements SellableInterface
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'commerce_products';
 
     protected $fillable = [
         'store_id',
@@ -69,6 +69,7 @@ class Product extends Model implements SellableInterface
         return 'slug';
     }
 
+    /** @return BelongsTo<Store, $this> */
     public function store(): BelongsTo
     {
         return $this->belongsTo(Store::class);
@@ -89,6 +90,7 @@ class Product extends Model implements SellableInterface
         return $this->hasOne(config('commerce.models.inventory', 'App\\Models\\Inventory'));
     }
 
+    /** @return HasMany<ProductImage, $this> */
     public function images(): HasMany
     {
         return $this->hasMany(ProductImage::class);

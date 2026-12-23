@@ -12,7 +12,7 @@ class Review extends Model
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'commerce_reviews';
 
     protected $fillable = [
         'user_id',

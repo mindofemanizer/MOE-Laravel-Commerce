@@ -13,7 +13,7 @@ class Cart extends Model
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'commerce_carts';
 
     protected $fillable = [
         'user_id',
@@ -36,6 +36,7 @@ class Cart extends Model
         return $this->belongsTo(config('commerce.models.user', 'App\\Models\\User'));
     }
 
+    /** @return HasMany<CartItem, $this> */
     public function items(): HasMany
     {
         return $this->hasMany(CartItem::class);

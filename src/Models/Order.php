@@ -15,7 +15,7 @@ class Order extends Model implements OrderInterface
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'commerce_orders';
 
     protected $fillable = [
         'order_number',
@@ -106,6 +106,7 @@ class Order extends Model implements OrderInterface
         return $this->belongsTo(Store::class);
     }
 
+    /** @return HasMany<OrderItem, $this> */
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);

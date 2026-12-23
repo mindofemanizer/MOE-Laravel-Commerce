@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CartItem extends Model
 {
-    protected $table;
+    protected $table = 'commerce_cart_items';
 
     protected $fillable = [
         'cart_id',
@@ -36,6 +36,7 @@ class CartItem extends Model
         return $this->belongsTo(Cart::class);
     }
 
+    /** @return BelongsTo<Product, $this> */
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);

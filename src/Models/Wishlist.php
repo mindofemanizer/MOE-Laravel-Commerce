@@ -12,7 +12,7 @@ class Wishlist extends Model
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'commerce_wishlists';
 
     protected $fillable = [
         'user_id',

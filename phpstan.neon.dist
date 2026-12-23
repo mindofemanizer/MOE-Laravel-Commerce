@@ -1,0 +1,30 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 5
+    paths:
+        - src
+    databaseMigrationsPath:
+        - database/migrations
+    reportUnmatchedIgnoredErrors: false
+    ignoreErrors:
+        # Library traits are consumed by host-app models (used externally, not here).
+        - identifier: trait.unused
+        # Defensive null handling kept on purpose; Larastan over-narrows nullability
+        # from framework stubs (Request::user(), unloaded relations, ...).
+        - identifier: nullsafe.neverNull
+        - identifier: nullCoalesce.offset
+        # Larastan cannot resolve some closure callback types (e.g. Collection::map()).
+        - identifier: argument.unresolvableType
+        # Inventory is resolved via config() from moe/laravel-inventory (decoupled); its columns
+        # are not knowable here without a hard cross-package dependency.
+        -
+            message: '#Access to an undefined property Illuminate\\Database\\Eloquent\\Model::\$quantity#'
+            path: src/Models/Product.php
+        # Order::user() resolves the host-app User model via config(); name/email are host columns.
+        -
+            message: '#Access to an undefined property Illuminate\\Database\\Eloquent\\Model::\$(name|email)#'
+            path: src/Services/InvoiceService.php
+        # Optional integration with sibling MOE packages (soft deps via events/helpers).
+        - '#Function setting not found#'

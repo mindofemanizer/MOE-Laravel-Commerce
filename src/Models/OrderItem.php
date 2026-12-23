@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OrderItem extends Model
 {
-    protected $table;
+    protected $table = 'commerce_order_items';
 
     protected $fillable = [
         'order_id',
@@ -40,6 +40,7 @@ class OrderItem extends Model
         return $this->belongsTo(Order::class);
     }
 
+    /** @return BelongsTo<Product, $this> */
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);

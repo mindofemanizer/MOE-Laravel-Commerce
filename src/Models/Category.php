@@ -14,7 +14,7 @@ class Category extends Model
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'commerce_categories';
 
     protected $fillable = [
         'name',

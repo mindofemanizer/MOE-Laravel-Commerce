@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ProductVariant extends Model
 {
-    protected $table;
+    protected $table = 'commerce_product_variants';
 
     protected $fillable = [
         'product_id',

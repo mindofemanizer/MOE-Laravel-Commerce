@@ -1,6 +1,6 @@
-﻿# MOE-Laravel-Commerce
+# MOE-Laravel-Commerce
 
-Commerce module for MOE ecosystem â€” Store, Product, Cart, Order (Single & Multi Store).
+Commerce module for MOE ecosystem — Store, Product, Cart, Order (Single & Multi Store).
 
 ## Installation
 

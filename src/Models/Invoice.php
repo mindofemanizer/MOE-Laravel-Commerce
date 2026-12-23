@@ -14,7 +14,7 @@ class Invoice extends Model
 {
     use SoftDeletes;
 
-    protected $table;
+    protected $table = 'commerce_invoices';
 
     protected $fillable = [
         'invoice_number',

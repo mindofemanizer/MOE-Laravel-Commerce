@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Refund extends Model
 {
-    protected $table;
+    protected $table = 'commerce_refunds';
 
     protected $fillable = [
         'order_id',

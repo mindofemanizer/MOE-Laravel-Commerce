@@ -5,7 +5,7 @@ Commerce module for MOE ecosystem — Store, Product, Cart, Order (Single & Mult
 ## Installation
 
 ```bash
-composer require moe/laravel-commerce:dev-main
+composer require moe/laravel-commerce:^1.0
 php artisan vendor:publish --provider="Moe\Commerce\CommerceServiceProvider" --tag="commerce-config"
 php artisan vendor:publish --provider="Moe\Commerce\CommerceServiceProvider" --tag="commerce-migrations"
 php artisan migrate
@@ -134,7 +134,7 @@ return [
 
 ## Requirements
 
-- PHP ^8.2
+- PHP ^8.3
 - Laravel ^12.0|^13.0
 - `moe/laravel-core`
 - `moe/laravel-inventory`
